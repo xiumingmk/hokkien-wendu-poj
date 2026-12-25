@@ -1,0 +1,137 @@
+# Review of the Hokkien 文讀 deriver
+
+25 December 2026, by Claude (Opus 5.6), for version 22e950e. The script itself is not changed.
+
+## In short
+
+1. **The rules are good.** For characters with one 廣韻 reading, the script prints a reading that Hokkien really has, tone included, in 99.7% of running classical text (98.7% with the rules alone).
+2. **大 is not alone, but there are hundreds of such cases, not thousands.** 大 is stored at 唐佐切, which gives *tō*. Hokkien reads it by 徒蓋切, which gives *tāi* by rule. I could check 15,188 of the 27,611 stored words. In 167 of them at least two independent sources point to another 廣韻 or 集韻 position, and 123 of those hold up after a look by hand. Only 29 of the 123 are among the 3,000 most common characters, and two (大, 轉) are among the 1,000 most common.
+3. **The stored position is usually not a mistake.** It is the sound that Mandarin descends from. Mandarin *dà* comes from 唐佐切 and Hokkien *tāi* from 徒蓋切. One stored position cannot serve both languages.
+4. **Best improvement:** give Hokkien a small table of its own positions, and leave the shared ones alone. A first list of 143 characters is in [hokkien-positions.tsv](hokkien-positions.tsv).
+5. **Second:** the exception list mixes two different things, and it cannot change a tone. 23 of its 242 readings carry a tone that no source has.
+
+## What was checked
+
+- 220,207 recorded Hokkien readings of 14,864 characters from 32 source tables: the dictionaries and surveys named in the main README.
+- The rules alone, and the rules with the exception list, against those readings.
+- Every position of every character in 廣韻, 集韻 and 王三.
+- Four texts: 孝經 and 大學 (where the position of every character has been settled), 千字文 and 三字經 (which have whole Hokkien readings).
+
+The test is stricter than the one in the main README. Initial, final and tone must all come from **one** recorded reading, and readings marked 白 do not count. The mosaic is allowed for: *iang* matches Amoy *iong*, *ir* matches *u* or *i*, tone 6 matches tone 7, and so on. The 十五音 family counts as one source. Readings that were themselves made by rule were not used.
+
+## 1. How good the script is
+
+Characters with one 廣韻 position (7,860 with Hokkien data):
+
+| | Running text | Top 1,000 | Top 3,000 | All |
+|---|---|---|---|---|
+| Rules, syllable and tone | 98.7% | 98.9% | 96.4% | 83.7% |
+| With exceptions, syllable and tone | 99.7% | 100% | 98.5% | 85.1% |
+| With exceptions, only readings marked literary | 98.2% | 98.5% | 91.6% | 81.7% |
+
+The main README's figures (99.8 / 100 / 98.1 / 88.5) come out the same when I repeat its own looser test.
+
+Whole texts, syllable and tone:
+
+| Text | Characters checked | Rules | With exceptions |
+|---|---|---|---|
+| 孝經, at the settled positions | 1,859 | 95.8% | 99.5% |
+| 大學, at the settled positions | 1,750 | 95.7% | 99.1% |
+| 千字文, against its own Hokkien reading | 977 | 94.3% | 95.6% |
+| 三字經, against its own Hokkien reading | 1,042 | 88.8% | 93.5% |
+
+For 孝經 and 大學, "right" means that some source has the reading. For 千字文 and 三字經 it means the reading in that one text, at any stored position of the character. Many of those misses are choices, such as 讀 *tho̍k* where the script has *to̍k*.
+
+**A gap in the present score.** The main README scores only characters with one 廣韻 reading. Characters with several make up 29% of running text and were never scored. When a character has several stored words, at least one of them gives a recorded reading for 98.9% of the 3,000 most common. But one position for each word is not always enough. In 孝經 and 大學, 56 of 3,612 characters (1.6%) stand at a position that no stored word of the character has as its own: 大 at 徒蓋切 16 times, 爭 at 側迸切 8 times, 辟 at 芳辟切 6 times.
+
+## 2. The five kinds of error
+
+| Kind | How many | Example |
+|---|---|---|
+| Wrong or missing rule | five or so small ones, each mending 2 to 5 characters | 挺 梃 鋌 艇 have *th-*, the rule gives *t-* |
+| Stored position hidden by an exception | 43 of 242 exception readings | 大 *tāi*, 斥 *thek*, 註 *chù* |
+| Several positions, the wrong one taken for Hokkien | 123 firm; see below for the doubtful ones | 館 stored at 古玩切 *koàn*, read *koán* (古緩切) |
+| Truly irregular in Hokkien | about 200 exception readings; 417 more words that nothing explains | 不 *put*, 統 *thóng* |
+| Dictionary slip, or the reading of another word | 42 clear cases of a linked word; the rest cannot be counted | 屍 read as 尸, 抄 read as 鈔 |
+
+### Cases like 大
+
+| | Words | In the top 3,000 |
+|---|---|---|
+| Two or more independent sources point to another position | 167 | 40 |
+| of these, clear or probable after a look by hand | **123** | **29** |
+| of these, doubtful or really another word | 44 | 11 |
+| The same, but only one source | 451 | not judged |
+| Character with several stored words, reading fits a position that none of them has | 129 | 52, of which 26 hold up |
+
+So the firm number is about 150 to 200. If every weak case were real, it would be about 750. The 6,698 words whose other position would give a different syllable or tone are only the pool to search: in nearly all of them Hokkien follows the stored position, or there is no evidence.
+
+- 67 of the 123 now print a reading that no source has. Ten of those 67 are in the top 3,000: 館 孺 燥 突 恂 叩 誹 挺 廖 幟.
+- For 47 of the 123 the stored position is attested too, only much less often (搏 *pok* beside *phok*). Under the rule that any dictionary is enough, these are not errors.
+- 12,423 words have no recorded Hokkien reading in these sources, so nothing can be said about them.
+
+Two tests of the method:
+- **Chance.** Giving each character the extra positions of an unrelated character with the same sound still produced matches. Roughly 15% of the hits may be coincidence. This is why the list was read by hand.
+- **Unseen sources.** I chose positions from half of the sources and checked them against the other half, six times. The other half confirmed 442 of 481 choices (92%). It confirmed the stored position in only 146 (30%).
+
+## 3. The exception list
+
+By cause ([exceptions-by-cause.tsv](exceptions-by-cause.tsv)):
+
+- **43 readings are regular** at another position of the same character. They belong in a table of positions, with their 反切, not among the irregular words.
+- **23 readings have a tone that no source has**, because an exception replaces only the syllable. 恍 prints *hong* (sources *hóng*), 挺 *thěng* (*théng*), 膨 *phēng* (*phêng*), 圃 *phò͘* (*phó͘*), 竣 *chhun* (*chùn*). Six of them are also among the 43, and there the right position mends the tone too.
+- **182 readings are irregular** and are where they belong.
+
+## 4. Tones
+
+The script always prints the Middle Chinese tone, by design. This is what that costs:
+
+- 全濁上 is tone 7 outside Quanzhou for 138 of 174 common characters (79%), as the design expects. 26 are read in tone 2 instead, such as 釜 and 輔, and nearly all those with an aspirated initial (挺 艇 殄 痞).
+- 91 words have the right syllable, but no source has the tone the script prints, and no position explains it. 16 are in the top 3,000, such as 統 *thóng*, 訪 *hóng* and 酣 *ham*.
+
+Whether to keep the pure Middle Chinese tone is a design choice. If the script is for reading aloud, I would let these words carry their real tone.
+
+## 5. Regional differences
+
+I looked for contrasts that a variety keeps and the script merges, in initials and finals. Nothing worth adding turned up.
+
+| Kept by the script | Evidence |
+|---|---|
+| 陽韻 *iang* | solid in 13 Zhangzhou tables, partly in Taiwan (嘉義 24 of 55); almost absent in Amoy and Quanzhou |
+| 魚韻 *ir* | solid in seven of nine Quanzhou tables, and in 詔安; absent in 晉江 and 石獅 |
+| 侯韻 *io* | 泉州 47 of 59, 南安 33 of 40, 晉江 33 of 40, 石獅 24 of 32, 惠安 26 of 37; weak in 永春, 德化 and 金門 |
+| 痕/殷 *irn* | 惠安 14 of 14, 德化 11 of 14, 永春 10 of 14, 南安 8 of 12; the 泉州 city table has none |
+| 日母 *j* | solid in Zhangzhou, 高雄, 嘉義 and old Amoy; lost in modern Amoy, 臺北 and most of Quanzhou |
+| Tone 6 | 泉州, 南安, 惠安, 德化 and 安溪; not in 永春, 金門 or 石獅, nor in any Amoy, Zhangzhou or Taiwan table |
+
+Two contrasts are left out, and I would keep them out:
+- 蒸韻入聲 *-it* (職 *chit*, 直 *ti̍t*) is separate from 青韻 *-ek* in 漳浦, 雲霄, 東山 and 嘉義. The decision log puts it in the colloquial layer.
+- 登/庚二 *-irng* in Quanzhou was tried before and dropped, for good reasons.
+
+One practical point: because only Quanzhou keeps 全濁上 apart from 去, the Quanzhou tables are the only Hokkien evidence that can decide between two such positions of one character.
+
+## 6. What I would change, in order
+
+1. **A table of Hokkien positions.** Each row holds a character, the stored position, the Hokkien position, its 反切 and the reason. The script looks there first and then applies the ordinary rules, so syllable and tone both come out right. The shared positions stay as they are, and other languages can have a table of the same kind. Start from the 72 clear rows of the list, judge the 71 probable ones, and move the 43 regular exceptions into it.
+2. **Let an exception carry a tone.** Then the 23 wrong tones are mended, and the 91 words with a settled Hokkien tone can be added if the design allows it.
+3. **Put a test in the repository.** The scoring program and the program that builds the tables are not here, so nobody can check a change. The test should score tone, and characters with several readings.
+4. **Fill the missing positions** of common characters (爭 at 側迸切, 予 at 余呂切, 載 at 作亥切 and others), so that a text can be read at the right one.
+5. **Print the usual reading beside the rule reading** where they differ. For 274 words the printed form is attested, but another reading has at least four times as many sources (博 *pok*, usually *phok*). 57 of them are in the top 3,000.
+6. **Small rules.** 定母 青韻 上聲 *th-* (挺 梃 鋌 艇), 知母 清韻 平聲 *ch-* (貞 楨 禎), 羣母 殷韻 平聲 *kh-* (勤 懃 芹), 曉母 殷韻 *him* (欣 訢 忻 昕), 幫母 唐韻 入聲 *ph-* (鎛 髆 簙). They replace a few exceptions and add little.
+7. **Small slips.** The README says 站 gives *chàm*; the script gives *tàm* (陟陷切). A comment on the 並母 宵韻 rule has 鰾 *phiāu*; the script gives *phiǎu*. The README counts both 242 and 244 exception readings.
+
+**What I would not do:** let the script pick, by itself, whichever other position happens to match a dictionary. Of the 167 matches with two sources, 44 did not hold up, and matches with one source will be worse. A program should propose, and a judge should decide.
+
+## 7. Limits
+
+- The positions were chosen from the same sources that are then used to score, so adding them must raise the score. The test with unseen sources above is the fair measure.
+- 雅俗通 and 1837 漳浦 list many characters that may never have been read aloud. They count together as one source for that reason.
+- 彙音妙悟 was not available as text. It would be the best single addition, since it is independent of the 十五音 family and separates 全濁上 from 去.
+- The doubtful cases need the entries themselves, not only counts.
+
+## Files
+
+- [hokkien-positions.tsv](hokkien-positions.tsv): 143 characters with the stored position, the Hokkien position, its 反切, the number of independent sources and a verdict. A proposal, not used by the script.
+- [exceptions-by-cause.tsv](exceptions-by-cause.tsv): all 242 exception readings, sorted by cause.
+
+The tables with the dictionary readings are not here, because several of those dictionaries are in copyright.
