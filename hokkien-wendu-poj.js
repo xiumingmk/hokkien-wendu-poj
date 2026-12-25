@@ -41,8 +41,8 @@ const 聲母表 = [
   // --- 重脣 / 微
   ['幫母', 'p'],
   ['滂母', 'ph'],
-  ['並母 宵韻 A類', 'ph'],   // 瓢 phiâu, 飄 phiau, 剽 phiau, 鰾 phiāu: ph- in every source
-  // 〔中〕並母宵韻 A類讀 ph-（瓢 phiâu、飄 phiau、剽 phiau、鰾 phiāu），各來源皆然。
+  ['並母 宵韻 A類', 'ph'],   // 瓢 phiâu, 飄 phiau, 剽 phiau, 鰾 phiǎu: ph- in every source
+  // 〔中〕並母宵韻 A類讀 ph-（瓢 phiâu、飄 phiau、剽 phiau、鰾 phiǎu），各來源皆然。
   ['並母', 'p'],      // voicing is lost in every variety; the contrast survives in tones 5/6/7/8
   // 〔中〕濁音在各方言皆已消失；對立仍保留在第 5/6/7/8 聲。
   // 豪韻 明母: m- with o͘ (毛 mô͘, 旄 mô͘, 髦 mô͘, 冒 mō͘, 耄 mō͘), the reading most sources have (毛 mo͘ in 22
@@ -536,7 +536,7 @@ const 例外 = [
   ["彭", "並二庚平", "pheng"],  // pêng → pheng
   ["轉转", "知合三仙上 知合三仙去", "choan"],  // toán/toàn → choan
   ["謹", "見開三C殷上", "kin"],  // kírn → kin
-  ["崇", "崇三東平", "chiong"],  // chhiông → chiong
+  ["崇", "崇三東平", "chong"],  // chhiông → chong
   ["戊", "明一侯去", "bo͘"],  // biō → bo͘
   ["拔", "並二山入", "poat"],  // pa̍t → poat
   ["貞贞", "知開三清平", "cheng"],  // teng → cheng
@@ -613,7 +613,7 @@ const 例外 = [
   ["腠", "清一侯去", "chho͘"],  // chhiò → chho͘
   ["芍", "常開三陽入", "chiak"],  // sia̍k → chiak
   ["浚濬", "心合三真去", "chun"],  // sùn → chun
-  ["楫", "精開三鹽入", "chip"],  // chiap → chip
+  ["楫", "精開三鹽入", "chhip"],  // chiap → chhip
   ["挺", "定開四青上 定開四青平", "theng"],  // těng/têng → theng
   ["吠", "並三C廢去", "hui"],  // hōe → hui
   ["缶", "幫三C尤上", "ho͘"],  // hú → ho͘
