@@ -66,7 +66,10 @@ For 孝經 and 大學, "right" means that some source has the reading. For 千�
 
 So the firm number is about 150 to 200. If every weak case were real, it would be about 750. The 6,698 words whose other position would give a different syllable or tone are only the pool to search: in nearly all of them Hokkien follows the stored position, or there is no evidence.
 
-- 67 of the 123 now print a reading that no source has. Ten of those 67 are in the top 3,000: 館 孺 燥 突 恂 叩 誹 挺 廖 幟.
+- 67 of the 123 now print a reading that none of the Hokkien sources used here has. Ten of those 67 are in the top 3,000: 館 孺 燥 突 恂 叩 誹 挺 廖 幟.
+- These 67 were checked a second time, with 白 readings, variant characters and the words inside the dictionary entries included. Still none has them. The 1604 Manila table lists 14 of the 67, and never with the reading the script prints.
+- Southern Min tables outside the reference varieties (Teochew, Huizhou, Longyan, Leizhou, Hainan and others) do have the printed reading for 11 of the 67. Of the ten common ones that is only 突 *thut*, in 博羅, 惠陽 and 三亞.
+- Books held only as scans, such as 彙音妙悟, could not be checked.
 - For 47 of the 123 the stored position is attested too, only much less often (搏 *pok* beside *phok*). Under the rule that any dictionary is enough, these are not errors.
 - 12,423 words have no recorded Hokkien reading in these sources, so nothing can be said about them.
 
