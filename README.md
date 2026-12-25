@@ -126,7 +126,7 @@ for (const { 音韻地位 } of TshetUinh.資料.query字頭('頭'))
 
 ## Sources, and what each one contributed
 
-The figures in brackets are how many characters a source has readings for, and how many of the 244 exception readings it confirms. Entries marked [unchecked] give publication details from memory; the rest were checked against a title page, a library record or the project page.
+The figures in brackets are how many characters a source has readings for, and how many exception readings it confirms (counted when the list had 244; it now has 242). Entries marked [unchecked] give publication details from memory; the rest were checked against a title page, a library record or the project page.
 
 ### Middle Chinese
 
@@ -202,7 +202,7 @@ Entering-tone syllables carry the same 韻/等/呼 as their level-tone partners,
 **Still merged**, because no reference variety separates them in literary readings or POJ can't write the difference: 支/脂/之 (*i*), 歌/豪 (*o*), 清/青/蒸/庚三 and 登/庚二/耕 (*eng/ek*), 仙/先 (*ian*), 覃/談 (*am*), 知 = 端 (*t*), 精 = 章 = 莊 (*ch*), 邪 = 心 (*s*), 侯 幫滂並 = 模 (*o͘*), 真韻 B類 見組 = A類 (*in*), and 止攝 精莊 = 虞 精莊 (*u*).
 
 **Known limits.**
-- The tone is always the Middle Chinese class, so readings that moved to another tone keep the old one: 係 hè (usually hē), 踏 thap (ta̍p), 站 chàm (chām), 懈 hài (hāi).
+- The tone is always the Middle Chinese class, so readings that moved to another tone keep the old one: 係 hè (usually hē), 踏 thap (ta̍p), 懈 hài (hāi).
 - Characters whose dictionary reading belongs to a variant or another word at a different 音韻地位 are deliberately left to the rules (粗, 唇, 玆, 庄, 鎗).
 
 **Notes for anyone editing the script** (tshet-uinh 0.15.4):

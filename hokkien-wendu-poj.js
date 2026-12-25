@@ -41,8 +41,8 @@ const 聲母表 = [
   // --- 重脣 / 微
   ['幫母', 'p'],
   ['滂母', 'ph'],
-  ['並母 宵韻 A類', 'ph'],   // 瓢 phiâu, 飄 phiau, 剽 phiau, 鰾 phiāu: ph- in every source
-  // 〔中〕並母宵韻 A類讀 ph-（瓢 phiâu、飄 phiau、剽 phiau、鰾 phiāu），各來源皆然。
+  ['並母 宵韻 A類', 'ph'],   // 瓢 phiâu, 飄 phiau, 剽 phiau, 鰾 phiǎu: ph- in every source
+  // 〔中〕並母宵韻 A類讀 ph-（瓢 phiâu、飄 phiau、剽 phiau、鰾 phiǎu），各來源皆然。
   ['並母', 'p'],      // voicing is lost in every variety; the contrast survives in tones 5/6/7/8
   // 〔中〕濁音在各方言皆已消失；對立仍保留在第 5/6/7/8 聲。
   // 豪韻 明母: m- with o͘ (毛 mô͘, 旄 mô͘, 髦 mô͘, 冒 mō͘, 耄 mō͘), the reading most sources have (毛 mo͘ in 22

@@ -1,6 +1,6 @@
 # Review of the Hokkien 文讀 deriver
 
-25 December 2026, by Claude (Opus 5.6), for version 22e950e. The script itself is not changed.
+25 December 2026, by Claude (Opus 5.6), for version 22e950e. The rules and the exception list are not changed; one comment in the script is corrected.
 
 ## In short
 
@@ -87,7 +87,7 @@ The test in this review is stricter than the deriver's. It scores the tone, want
 | Syllable differs, but it passes the deriver's own test | 5 | 0 |
 | Fails that test, and no reason is recorded | 28 | 2: 廖 幟 |
 
-Both common ones depend on the position. 廖 at 落蕭切 gives *liâu*, and 幟 at 昌志切 gives *chhì*; both syllables are attested. The table hands over 力救切 and 式吏切. The other 26 are rare, and the README prefers the 反切 reading for a rare character when the evidence is weak.
+Both common ones depend on the position. The word table hands over 力救切 for 廖 and 式吏切 for 幟. The Hokkien readings follow two 集韻 positions: 廖 at 力弔切 gives *liāu* (25 independent sources), and 幟 at 職吏切 gives *chì* (6). They also have other 廣韻 positions whose syllable is attested, 落蕭切 *liâu* and 昌志切 *chhì*. The other 26 are rare, and the README prefers the 反切 reading for a rare character when the evidence is weak.
 
 This sorting rests on the README and the decision log (D1 to D11) in the annotated script. The conversation in which the script was made was not read in full.
 
@@ -95,7 +95,7 @@ This sorting rests on the README and the decision log (D1 to D11) in the annotat
 
 By cause ([exceptions-by-cause.tsv](exceptions-by-cause.tsv)):
 
-- **43 readings are regular** at another position of the same character. They belong in a table of positions, with their 反切, not among the irregular words.
+- **43 readings are regular** at another position of the same character. They belong in a table of positions too, with their 反切. They also stay in the script, because without them it would lose readings like 大 *tāi* at 唐佐切 when used on its own.
 - **23 readings have a tone that no source has**, because an exception replaces only the syllable. This is the design, not an error. 恍 prints *hong* (sources *hóng*), 挺 *thěng* (*théng*), 膨 *phēng* (*phêng*), 圃 *phò͘* (*phó͘*), 竣 *chhun* (*chùn*). Six of them are also among the 43, and there the right position mends the tone too.
 - **182 readings are irregular** and are where they belong.
 
@@ -106,7 +106,7 @@ The script always prints the Middle Chinese tone, by design. This is what that c
 - 全濁上 is tone 7 outside Quanzhou for 138 of 174 common characters (79%), as the design expects. 26 are read in tone 2 instead, such as 釜 and 輔, and nearly all those with an aspirated initial (挺 艇 殄 痞).
 - 91 words have the right syllable, but no source has the tone the script prints, and no position explains it. 16 are in the top 3,000, such as 統 *thóng*, 訪 *hóng* and 酣 *ham*.
 
-Whether to keep the pure Middle Chinese tone is a design choice. If the script is for reading aloud, I would let these words carry their real tone.
+**Decided on 25 December 2026:** the script keeps the pure Middle Chinese tone. The tone Hokkien really uses belongs in the dictionaries.
 
 ## 5. Regional differences
 
@@ -131,13 +131,13 @@ One practical point: because only Quanzhou keeps 全濁上 apart from 去, the Q
 
 None of these repairs a fault in the rules. They matter only if the output should follow the recorded readings more closely.
 
-1. **A table of Hokkien positions.** Each row holds a character, the stored position, the Hokkien position, its 反切 and the reason. The script looks there first and then applies the ordinary rules, so syllable and tone both come out right. The shared positions stay as they are, and other languages can have a table of the same kind. Start from the 72 clear rows of the list, judge the 71 probable ones, and move the 43 regular exceptions into it.
-2. **Let an exception carry a tone.** Then those 23 would have a recorded tone, and the 91 words with a settled Hokkien tone can be added if the design allows it.
-3. **Put a test in the repository.** The scoring program and the program that builds the tables are not here, so nobody can check a change. The test should score tone, and characters with several readings.
+1. **A table of Hokkien positions.** Each row holds a character, the stored position, the Hokkien position, its 反切 and the reason. The script looks there first and then applies the ordinary rules, so syllable and tone both come out right. The shared positions stay as they are, and other languages can have a table of the same kind. Start from the 72 clear rows of the list, judge the 71 probable ones, and copy the 43 regular exceptions into it.
+2. **Let an exception carry a tone.** Decided against for the script (section 4). A dictionary built with it can show the recorded tone for those 23 and for the 91 words with a settled Hokkien tone.
+3. **Put a scoring test in the repository.** [test/check-tables.mjs](../../test/check-tables.mjs) now checks that the script still gives every reading in the two tables here. The scoring program and the program that builds the tables are still missing. The scoring test should cover tone, and characters with several readings.
 4. **Fill the missing positions** of common characters (爭 at 側迸切, 予 at 余呂切, 載 at 作亥切 and others), so that a text can be read at the right one.
 5. **Print the usual reading beside the rule reading** where they differ. For 274 words the printed form is attested, but another reading has at least four times as many sources (博 *pok*, usually *phok*). 57 of them are in the top 3,000.
 6. **Small rules.** 定母 青韻 上聲 *th-* (挺 梃 鋌 艇), 知母 清韻 平聲 *ch-* (貞 楨 禎), 羣母 殷韻 平聲 *kh-* (勤 懃 芹), 曉母 殷韻 *him* (欣 訢 忻 昕), 幫母 唐韻 入聲 *ph-* (鎛 髆 簙). They replace a few exceptions and add little.
-7. **Small slips.** The README says 站 gives *chàm*; the script gives *tàm* (陟陷切). A comment on the 並母 宵韻 rule has 鰾 *phiāu*; the script gives *phiǎu*. The README counts both 242 and 244 exception readings.
+7. **Small slips, now corrected.** The README had 站 *chàm* (the script gives *tàm*, 陟陷切), a comment on the 並母 宵韻 rule had 鰾 *phiāu* (the script gives *phiǎu*), and the README counted both 242 and 244 exception readings.
 
 **What I would not do:** let the script pick, by itself, whichever other position happens to match a dictionary. Of the 167 matches with two sources, 44 did not hold up, and matches with one source will be worse. A program should propose, and a judge should decide.
 
