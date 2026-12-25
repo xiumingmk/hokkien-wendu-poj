@@ -1,6 +1,6 @@
 # Review of the Hokkien 文讀 deriver
 
-25 December 2026, by Claude (Opus 5.6), for version 22e950e. The rules and the exception list are not changed; one comment in the script is corrected.
+25 December 2026, by Claude (Opus 5.6), for version 22e950e. The rules are not changed. Two exceptions are corrected (see section 3), and one comment.
 
 ## In short
 
@@ -8,7 +8,7 @@
 2. **大 is not alone, but there are hundreds of such cases, not thousands.** 大 is stored at 唐佐切, which gives *tō*. Hokkien reads it by 徒蓋切, which gives *tāi* by rule. I could check 15,188 of the 27,611 stored words. In 167 of them at least two independent sources point to another 廣韻 or 集韻 position, and 123 of those hold up after a look by hand. Only 29 of the 123 are among the 3,000 most common characters, and two (大, 轉) are among the 1,000 most common.
 3. **These are not faults of the deriver.** It gives the regular reading for the position it is handed. In this review the positions came from the project's later word table, which keeps one main position for each word. By the deriver's own rules, 39 of the 67 readings that no source confirms are intended or pass its test (see "Judged by the deriver's own rules").
 4. **The table takes the first 廣韻 sound when the everyday sound is only in the 集韻.** This is the usual cause: in 48 of the 67 the Hokkien reading fits a 反切 that only the 集韻 has. 館 is stored at 古玩切, though Mandarin *guǎn* and Hokkien *koán* both follow 古緩切. For 大 the cause is different: Mandarin follows 唐佐切 and Hokkien 徒蓋切.
-5. **A possible addition**, if readings closer to the dictionaries are wanted: a small table of Hokkien positions beside the shared ones. A first list of 143 characters is in [hokkien-positions.tsv](hokkien-positions.tsv).
+5. **A possible addition**, if readings closer to the dictionaries are wanted: a small table of Hokkien positions beside the shared ones. A first list of 144 characters is in [hokkien-positions.tsv](hokkien-positions.tsv).
 
 ## What was checked
 
@@ -49,7 +49,7 @@ For 孝經 and 大學, "right" means that some source has the reading. For 千�
 | Kind | How many | Example |
 |---|---|---|
 | Wrong or missing rule | five or so small ones, each mending 2 to 5 characters | 挺 梃 鋌 艇 have *th-*, the rule gives *t-* |
-| Stored position hidden by an exception | 43 of 242 exception readings | 大 *tāi*, 斥 *thek*, 註 *chù* |
+| Stored position hidden by an exception | 42 of 242 exception readings | 大 *tāi*, 斥 *thek*, 註 *chù* |
 | Several positions, the wrong one taken for Hokkien | 123 firm; see below for the doubtful ones | 館 stored at 古玩切 *koàn*, read *koán* (古緩切) |
 | Truly irregular in Hokkien | about 200 exception readings; 417 more words that nothing explains | 不 *put*, 統 *thóng* |
 | Dictionary slip, or the reading of another word | 42 clear cases of a linked word; the rest cannot be counted | 屍 read as 尸, 抄 read as 鈔 |
@@ -95,9 +95,15 @@ This sorting rests on the README and the decision log (D1 to D11) in the annotat
 
 By cause ([exceptions-by-cause.tsv](exceptions-by-cause.tsv)):
 
-- **43 readings are regular** at another position of the same character. They belong in a table of positions too, with their 反切. They also stay in the script, because without them it would lose readings like 大 *tāi* at 唐佐切 when used on its own.
+- **42 readings are regular** at another position of the same character. They belong in a table of positions too, with their 反切. They also stay in the script, because without them it would lose readings like 大 *tāi* at 唐佐切 when used on its own.
 - **23 readings have a tone that no source has**, because an exception replaces only the syllable. This is the design, not an error. 恍 prints *hong* (sources *hóng*), 挺 *thěng* (*théng*), 膨 *phēng* (*phêng*), 圃 *phò͘* (*phó͘*), 竣 *chhun* (*chùn*). Six of them are also among the 43, and there the right position mends the tone too.
-- **182 readings are irregular** and are where they belong.
+- **183 readings are irregular** and are where they belong.
+
+Three corrections were made after a second check on 25 December 2026:
+
+- 崇 now prints *chông*, not *chiông*. 甘字典, the MOE dictionary, Douglas and nearly every survey have *chông*. Wiktionary marks *chông* as literary and *chiông* as vernacular (in the place name 崇武).
+- 楫 now prints *chhip*, not *chip*. 甘字典 and most sources have *chhip*; only 南靖, 華安 and 臺北 have *chip*. It moves to the irregular words, because no position gives *chhip*.
+- 粗 is added to the list of positions. The 廣韻 has it only at 徂古切 (*chǒ͘*), but Hokkien reads it as 麤, 倉胡切 (*chho͘*). The script itself still leaves 粗 to the rules.
 
 ## 4. Tones
 
@@ -131,7 +137,7 @@ One practical point: because only Quanzhou keeps 全濁上 apart from 去, the Q
 
 None of these repairs a fault in the rules. They matter only if the output should follow the recorded readings more closely.
 
-1. **A table of Hokkien positions.** Each row holds a character, the stored position, the Hokkien position, its 反切 and the reason. The script looks there first and then applies the ordinary rules, so syllable and tone both come out right. The shared positions stay as they are, and other languages can have a table of the same kind. Start from the 72 clear rows of the list, judge the 71 probable ones, and copy the 43 regular exceptions into it.
+1. **A table of Hokkien positions.** Each row holds a character, the stored position, the Hokkien position, its 反切 and the reason. The script looks there first and then applies the ordinary rules, so syllable and tone both come out right. The shared positions stay as they are, and other languages can have a table of the same kind. Start from the 73 clear rows of the list, judge the 71 probable ones, and copy the 42 regular exceptions into it.
 2. **Let an exception carry a tone.** Decided against for the script (section 4). A dictionary built with it can show the recorded tone for those 23 and for the 91 words with a settled Hokkien tone.
 3. **Put a scoring test in the repository.** [test/check-tables.mjs](../../test/check-tables.mjs) now checks that the script still gives every reading in the two tables here. The scoring program and the program that builds the tables are still missing. The scoring test should cover tone, and characters with several readings.
 4. **Fill the missing positions** of common characters (爭 at 側迸切, 予 at 余呂切, 載 at 作亥切 and others), so that a text can be read at the right one.
@@ -150,7 +156,7 @@ None of these repairs a fault in the rules. They matter only if the output shoul
 
 ## Files
 
-- [hokkien-positions.tsv](hokkien-positions.tsv): 143 characters with the stored position, the Hokkien position, its 反切, the number of independent sources and a verdict. A proposal, not used by the script.
+- [hokkien-positions.tsv](hokkien-positions.tsv): 144 characters with the stored position, the Hokkien position, its 反切, the number of independent sources and a verdict. A proposal, not used by the script.
 - [exceptions-by-cause.tsv](exceptions-by-cause.tsv): all 242 exception readings, sorted by cause.
 
 The tables with the dictionary readings are not here, because several of those dictionaries are in copyright.

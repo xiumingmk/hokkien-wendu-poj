@@ -536,7 +536,7 @@ const 例外 = [
   ["彭", "並二庚平", "pheng"],  // pêng → pheng
   ["轉转", "知合三仙上 知合三仙去", "choan"],  // toán/toàn → choan
   ["謹", "見開三C殷上", "kin"],  // kírn → kin
-  ["崇", "崇三東平", "chiong"],  // chhiông → chiong
+  ["崇", "崇三東平", "chong"],  // chhiông → chong
   ["戊", "明一侯去", "bo͘"],  // biō → bo͘
   ["拔", "並二山入", "poat"],  // pa̍t → poat
   ["貞贞", "知開三清平", "cheng"],  // teng → cheng
@@ -613,7 +613,7 @@ const 例外 = [
   ["腠", "清一侯去", "chho͘"],  // chhiò → chho͘
   ["芍", "常開三陽入", "chiak"],  // sia̍k → chiak
   ["浚濬", "心合三真去", "chun"],  // sùn → chun
-  ["楫", "精開三鹽入", "chip"],  // chiap → chip
+  ["楫", "精開三鹽入", "chhip"],  // chiap → chhip
   ["挺", "定開四青上 定開四青平", "theng"],  // těng/têng → theng
   ["吠", "並三C廢去", "hui"],  // hōe → hui
   ["缶", "幫三C尤上", "ho͘"],  // hú → ho͘
