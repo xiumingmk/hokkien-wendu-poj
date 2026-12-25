@@ -6,9 +6,9 @@
 
 1. **The rules are good.** For characters with one 廣韻 reading, the script prints a reading that Hokkien really has, tone included, in 99.7% of running classical text (98.7% with the rules alone).
 2. **大 is not alone, but there are hundreds of such cases, not thousands.** 大 is stored at 唐佐切, which gives *tō*. Hokkien reads it by 徒蓋切, which gives *tāi* by rule. I could check 15,188 of the 27,611 stored words. In 167 of them at least two independent sources point to another 廣韻 or 集韻 position, and 123 of those hold up after a look by hand. Only 29 of the 123 are among the 3,000 most common characters, and two (大, 轉) are among the 1,000 most common.
-3. **The stored position is usually not a mistake.** It is the sound that Mandarin descends from. Mandarin *dà* comes from 唐佐切 and Hokkien *tāi* from 徒蓋切. One stored position cannot serve both languages.
-4. **Best improvement:** give Hokkien a small table of its own positions, and leave the shared ones alone. A first list of 143 characters is in [hokkien-positions.tsv](hokkien-positions.tsv).
-5. **Second:** the exception list mixes two different things, and it cannot change a tone. 23 of its 242 readings carry a tone that no source has.
+3. **These are not faults of the deriver.** It gives the regular reading for the position it is handed. In this review the positions came from the project's later word table, which keeps one main position for each word. By the deriver's own rules, 39 of the 67 readings that no source confirms are intended or pass its test (see "Judged by the deriver's own rules").
+4. **The table takes the first 廣韻 sound when the everyday sound is only in the 集韻.** This is the usual cause: in 48 of the 67 the Hokkien reading fits a 反切 that only the 集韻 has. 館 is stored at 古玩切, though Mandarin *guǎn* and Hokkien *koán* both follow 古緩切. For 大 the cause is different: Mandarin follows 唐佐切 and Hokkien 徒蓋切.
+5. **A possible addition**, if readings closer to the dictionaries are wanted: a small table of Hokkien positions beside the shared ones. A first list of 143 characters is in [hokkien-positions.tsv](hokkien-positions.tsv).
 
 ## What was checked
 
@@ -77,12 +77,26 @@ Two tests of the method:
 - **Chance.** Giving each character the extra positions of an unrelated character with the same sound still produced matches. Roughly 15% of the hits may be coincidence. This is why the list was read by hand.
 - **Unseen sources.** I chose positions from half of the sources and checked them against the other half, six times. The other half confirmed 442 of 481 choices (92%). It confirmed the stored position in only 146 (30%).
 
+### Judged by the deriver's own rules
+
+The test in this review is stricter than the deriver's. It scores the tone, wants initial and final from one reading, and leaves out 白讀. The deriver keeps the Middle Chinese tone on purpose, does not score it, and leaves a character to the rules when its dictionary reading belongs to another position. Sorted by those rules, the 67 are:
+
+| | Words | In the top 3,000 |
+|---|---|---|
+| Same syllable, only the tone differs: intended | 34 | 8: 館 孺 燥 突 恂 叩 誹 挺 |
+| Syllable differs, but it passes the deriver's own test | 5 | 0 |
+| Fails that test, and no reason is recorded | 28 | 2: 廖 幟 |
+
+Both common ones depend on the position. 廖 at 落蕭切 gives *liâu*, and 幟 at 昌志切 gives *chhì*; both syllables are attested. The table hands over 力救切 and 式吏切. The other 26 are rare, and the README prefers the 反切 reading for a rare character when the evidence is weak.
+
+This sorting rests on the README and the decision log (D1 to D11) in the annotated script. The conversation in which the script was made was not read in full.
+
 ## 3. The exception list
 
 By cause ([exceptions-by-cause.tsv](exceptions-by-cause.tsv)):
 
 - **43 readings are regular** at another position of the same character. They belong in a table of positions, with their 反切, not among the irregular words.
-- **23 readings have a tone that no source has**, because an exception replaces only the syllable. 恍 prints *hong* (sources *hóng*), 挺 *thěng* (*théng*), 膨 *phēng* (*phêng*), 圃 *phò͘* (*phó͘*), 竣 *chhun* (*chùn*). Six of them are also among the 43, and there the right position mends the tone too.
+- **23 readings have a tone that no source has**, because an exception replaces only the syllable. This is the design, not an error. 恍 prints *hong* (sources *hóng*), 挺 *thěng* (*théng*), 膨 *phēng* (*phêng*), 圃 *phò͘* (*phó͘*), 竣 *chhun* (*chùn*). Six of them are also among the 43, and there the right position mends the tone too.
 - **182 readings are irregular** and are where they belong.
 
 ## 4. Tones
@@ -113,10 +127,12 @@ Two contrasts are left out, and I would keep them out:
 
 One practical point: because only Quanzhou keeps 全濁上 apart from 去, the Quanzhou tables are the only Hokkien evidence that can decide between two such positions of one character.
 
-## 6. What I would change, in order
+## 6. Possible changes, in order
+
+None of these repairs a fault in the rules. They matter only if the output should follow the recorded readings more closely.
 
 1. **A table of Hokkien positions.** Each row holds a character, the stored position, the Hokkien position, its 反切 and the reason. The script looks there first and then applies the ordinary rules, so syllable and tone both come out right. The shared positions stay as they are, and other languages can have a table of the same kind. Start from the 72 clear rows of the list, judge the 71 probable ones, and move the 43 regular exceptions into it.
-2. **Let an exception carry a tone.** Then the 23 wrong tones are mended, and the 91 words with a settled Hokkien tone can be added if the design allows it.
+2. **Let an exception carry a tone.** Then those 23 would have a recorded tone, and the 91 words with a settled Hokkien tone can be added if the design allows it.
 3. **Put a test in the repository.** The scoring program and the program that builds the tables are not here, so nobody can check a change. The test should score tone, and characters with several readings.
 4. **Fill the missing positions** of common characters (爭 at 側迸切, 予 at 余呂切, 載 at 作亥切 and others), so that a text can be read at the right one.
 5. **Print the usual reading beside the rule reading** where they differ. For 274 words the printed form is attested, but another reading has at least four times as many sources (博 *pok*, usually *phok*). 57 of them are in the top 3,000.
